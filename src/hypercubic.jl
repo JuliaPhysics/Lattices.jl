@@ -37,6 +37,14 @@ Chain(dim::Int) = Chain((dim,))
 const Square = HyperCubic{2}
 const Cubic = HyperCubic{3}
 
+# Convenience constructors for square/cubic lattices given by integer side
+# length(s), mirroring Chain(dim). Fixes #18: Square was not defined for
+# small square lattices such as Square(4) (a 4x4 lattice, N=16 sites).
+Square(dim::Int, bc::AbstractBoundary=Periodic()) = Square((dim, dim), bc)
+Square(dim1::Int, dim2::Int, bc::AbstractBoundary=Periodic()) = Square((dim1, dim2), bc)
+Cubic(dim::Int, bc::AbstractBoundary=Periodic()) = Cubic((dim, dim, dim), bc)
+Cubic(dim1::Int, dim2::Int, dim3::Int, bc::AbstractBoundary=Periodic()) = Cubic((dim1, dim2, dim3), bc)
+
 
 #############################
 ## Translation/Basis Vectors

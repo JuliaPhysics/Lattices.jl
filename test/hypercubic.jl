@@ -35,6 +35,20 @@
                 end
             end
 
+            # integer convenience constructors (issue #18): Square was not
+            # defined for small square lattices such as Square(4)
+            @test Square(4) == Square((4, 4))
+            @test Square(6) == Square((6, 6))
+            @test Square(1) == Square((1, 1))
+            @test Square(4, Open()) == Square((4, 4), Open())
+            @test Square(3, 5) == Square((3, 5))
+            @test Square(3, 5, Open()) == Square((3, 5), Open())
+            # small square lattices work end-to-end
+            @test nsites(Square(4)) == 16
+            @test nsites(Square(6)) == 36
+            @test size(Square(4)) == (4, 4)
+            @test Set(collect(sites(Square(2)))) == Set([Coordinate(1, 1), Coordinate(2, 1), Coordinate(1, 2), Coordinate(2, 2)])
+            @test Set(neighbors(Square(2), Coordinate(1, 1))) == Set([Coordinate(2, 1), Coordinate(1, 2)])
         end
 
 
